@@ -72,3 +72,13 @@ If new_results is a list of records we use extend:
 
        - Push command:
             git push origin main
+
+## weathercodes (for Task 3) from:
+https://open-meteo.com/en/docs/bom-api?hourly=weather_code#hourly_weather_variables
+save as weathercode.json file
+This JSON file has the keys as strings ("1": "Mainly clear") keys has to be an integer to match with the code.
+To remove the quotes around the keys:
+    with open("weathercodes.json") as f:
+        WEATHER_CODES = {int(k): v for k, v in json.load(f).items()}
+
+
