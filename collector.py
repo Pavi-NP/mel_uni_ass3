@@ -34,7 +34,13 @@ def fetch_all_cities(cities):
             results. append({
                 "city": city["name"],
                 "fetched_at": datetime.now(timezone(timedelta(hours=11))).isoformat(), # Aus current time 
-                "weather": weather_data,
+                "weather": {
+                    "temperature": weather_data["temperature"],
+                    "windspeed": weather_data["windspeed"],
+                    "winddirection": weather_data["winddirection"],
+                    "weathercode": weather_data["weathercode"],
+                    "time": weather_data["time"],
+                },
             })
         except Exception as err:
             print(f'Error from the API: {err}')
@@ -57,6 +63,36 @@ def update_log(log_path, new_results):
         json.dump(log, file, indent=2)
 
 
+def summarise_log(log_path):
+    try:
+        with open(log_path, "r") as file:
+            log = json.load(file)
+    except Exception as err:
+        log = []
+    if not log:
+        return{
+            "total_records": 0,
+            "cities_tracked":[],
+            "latest_fetch":None,
+            "avg_temperature": None,
+        }
+    temps = []
+    timestamps = []
+    cities = []
+    for item in log:
+        temps.append(item["weather"]["temperature"])
+        timestamps.append(item["fetched_at"])
+        cities.append(item["city"])
+
+    latest = max(timestamps)
+    avg = round(sum(temps)/ len(temps), 2)
+
+    return{
+    "total_records": len(log),
+    "cities_tracked":sorted(set(cities)), # gives a list
+    "latest_fetch":latest,
+    "avg_temperature": avg,
+    }
 
 if __name__ == "__main__":
     cities = [
@@ -73,7 +109,7 @@ if __name__ == "__main__":
     update_log("weather_log.json", results)
     print("Log updated: weather_log.json")
 
-    #print(json.dumps(summarise_log("weather_log.json"), indent=2)) 
+    print(json.dumps(summarise_log("weather_log.json"), indent=2)) 
 
 
 
