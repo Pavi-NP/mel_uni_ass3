@@ -39,4 +39,21 @@ Return the full dictionary not just temperature ( Need as an input of task 2 - N
 
 9. def get_weather(BASE_URL, latitude, longitude): in this line it takes 3 arguments but passing only result = get_weather(-33.87, 151.21) and <u>no need of passes BASE_URL here</u>.
     def get_weather(latitude, longitude):
+
+## Developing collector.py
+### fetch_all_cities(cities) function:
+From city's longitude(lon) and latitude(lat) and using  Task 1 get_weather function fetch weather_data.
+Append city and fetched time to the above weather_data.
+
+Handle case where get_weather returns None:
+ &nbsp;&nbsp;&nbsp;&nbsp; if weather_data is None: 
+
+Handle any exceptions that occur during API call using:
+        Try:
+
+        except Exception as err:
+### update_log(log_path, new_results) function:
+If new_results is a list of records we use extend: 
+        log.extend(new_result)
+
   
