@@ -41,8 +41,22 @@ def fetch_all_cities(cities):
     return results
 
 def update_log(log_path, new_results):
+    '''stores the output of fetch_all_cities to disk
+    '''
+    try:
+        with open(log_path, "r") as file:
+            log = json.load(file)
+    except Exception as err:
+        print(err)
+        print(type(err).__name__)
+        log = []
+    
+    log.extend(new_results)
 
-# Example test
+    with open(log_path, "w") as file:
+        json.dump(log, file, indent=2)
+
+
 
 if __name__ == "__main__":
     cities = [
@@ -53,10 +67,13 @@ if __name__ == "__main__":
     results = fetch_all_cities(cities)
     print(f"Fetched {len(results)} of {len(cities)} cities.")
 
+    # with open("weather_log.json", "w") as file:
+    #     json.dump(results, file, indent=2)
+
     update_log("weather_log.json", results)
     print("Log updated: weather_log.json")
 
-    print(json.dumps(summarise_log("weather_log.json"), indent=2)) 
+    #print(json.dumps(summarise_log("weather_log.json"), indent=2)) 
 
 
 
