@@ -56,4 +56,13 @@ Handle any exceptions that occur during API call using:
 If new_results is a list of records we use extend: 
         log.extend(new_result)
 
-  
+
+## File transfering error ( ed --> GitHub)
+Remove junk files:
+    git rm --cached .gitconfig .lesshst
+    git rm -r --cached __pycache__
+    printf "__pycache__/\n*.pyc\n.gitconfig\n.lesshst\n" >> .gitignore
+    git add .gitignore
+    git commit --amend --no-edit
+
+    printf "__pycache__/\n*.pyc\n.gitconfig\n.lesshst\n" >> .gitignore --> create .gitignore file
