@@ -1,0 +1,158 @@
+[
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T03:32:45.144225+00:00",
+    "weather": {
+      "time": "2026-12-04T14:30",
+      "interval": 900,
+      "temperature": 39.7,
+      "windspeed": 18.5,
+      "winddirection": 277,
+      "is_day": 1,
+      "weathercode": 2
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T03:32:46.037557+00:00",
+    "weather": {
+      "time": "2026-12-04T14:30",
+      "interval": 900,
+      "temperature": 24.3,
+      "windspeed": 12.7,
+      "winddirection": 239,
+      "is_day": 1,
+      "weathercode": 3
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T17:29:14.284228+11:00",
+    "weather": {
+      "time": "2026-12-04T17:15",
+      "interval": 900,
+      "temperature": 31.9,
+      "windspeed": 5.3,
+      "winddirection": 80,
+      "is_day": 1,
+      "weathercode": 53
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T17:29:15.282621+11:00",
+    "weather": {
+      "time": "2026-12-04T17:15",
+      "interval": 900,
+      "temperature": 19.3,
+      "windspeed": 18.0,
+      "winddirection": 148,
+      "is_day": 1,
+      "weathercode": 3
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T19:43:33.747388+11:00",
+    "weather": {
+      "time": "2026-12-04T19:30",
+      "interval": 900,
+      "temperature": 36.1,
+      "windspeed": 15.4,
+      "winddirection": 313,
+      "is_day": 1,
+      "weathercode": 0
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T19:43:34.767538+11:00",
+    "weather": {
+      "time": "2026-12-04T19:30",
+      "interval": 900,
+      "temperature": 16.9,
+      "windspeed": 14.2,
+      "winddirection": 162,
+      "is_day": 1,
+      "weathercode": 1
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T19:43:41.097374+11:00",
+    "weather": {
+      "time": "2026-12-04T19:30",
+      "interval": 900,
+      "temperature": 36.1,
+      "windspeed": 15.4,
+      "winddirection": 313,
+      "is_day": 1,
+      "weathercode": 0
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T19:43:41.985719+11:00",
+    "weather": {
+      "time": "2026-12-04T19:30",
+      "interval": 900,
+      "temperature": 16.9,
+      "windspeed": 14.2,
+      "winddirection": 162,
+      "is_day": 1,
+      "weathercode": 1
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T20:08:53.945917+11:00",
+    "weather": {
+      "time": "2026-12-04T20:00",
+      "interval": 900,
+      "temperature": 35.0,
+      "windspeed": 12.0,
+      "winddirection": 315,
+      "is_day": 0,
+      "weathercode": 1
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T20:08:54.746162+11:00",
+    "weather": {
+      "time": "2026-12-04T20:00",
+      "interval": 900,
+      "temperature": 16.8,
+      "windspeed": 13.3,
+      "winddirection": 161,
+      "is_day": 1,
+      "weathercode": 0
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-04T20:09:05.476813+11:00",
+    "weather": {
+      "time": "2026-12-04T20:00",
+      "interval": 900,
+      "temperature": 35.0,
+      "windspeed": 12.0,
+      "winddirection": 315,
+      "is_day": 0,
+      "weathercode": 1
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-04T20:09:06.313526+11:00",
+    "weather": {
+      "time": "2026-12-04T20:00",
+      "interval": 900,
+      "temperature": 16.8,
+      "windspeed": 13.3,
+      "winddirection": 161,
+      "is_day": 1,
+      "weathercode": 0
+    }
+  }
+]
