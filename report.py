@@ -66,7 +66,7 @@ def generate_report(log_path, output_path):
 <body>
     <h1> Weather Report </h1>
     <p class="generated">Generated: {generated}</p>
-    <p class="meltime"> (Australian Eastern Daylight Time) (AEDT).</p>
+    <p class="meltime"> (Australian Eastern Daylight Time - AEDT).</p>
     <div class="summary">
         <h2>Summary</h2>
         <p>Total records: {records}</p>
