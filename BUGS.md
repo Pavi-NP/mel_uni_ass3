@@ -7,12 +7,12 @@ They should be:<br>
      &nbsp;&nbsp;&nbsp;&nbsp; "latitude": latitude, <br>
     &nbsp;&nbsp;&nbsp;&nbsp;  "longitude": longitude,
 
-3. **Syntax Error** on line 40: The comparision used = instead of ==.
+2. **Syntax Error** on line 40: The comparision used = instead of ==.
     if response.status_code = 200:
  It shoud be: 
     if response.status_code == 200:
 
-4. **Incorrect temperature unit** on line 26: The code used fahrenhrit but has to be in Celsius.
+3. **Incorrect temperature unit** on line 26: The code used fahrenhrit but has to be in Celsius.
     temperature_unit": "fahrenheit",
     temperature_unit": "celcius"
 
@@ -26,17 +26,17 @@ I manually develop the link and check whether it gives the correct dictionary as
 There I realise the parameter name "temperature_unit" has to be "temperature" 
 
 
-6. "data": [data] to
+5. "data": [data] to
     "data": data
 we are getting <u>dictionary directly, not a list</u>. (this will simplify the data handling logic)
 
-7.  return data["current_weather"] 
+6.  return data["current_weather"] 
 Not 
     return data["current_weather"]["temperature"]
 Return the full dictionary not just temperature ( Need as an input of task 2 - Notice after reading task 2)
 
-8. Better to have a timeout time as the data gets from a URL. Set **timeout=12**.
+7. Better to have a timeout time as the data gets from a URL. Set **timeout=12**.
 
-9. def get_weather(BASE_URL, latitude, longitude): in this line it takes 3 arguments but passing only result = get_weather(-33.87, 151.21) and <u>no need of passes BASE_URL here</u>.
+8. def get_weather(BASE_URL, latitude, longitude): in this line it takes 3 arguments but passing only result = get_weather(-33.87, 151.21) and <u>no need of passes BASE_URL here</u>.
     def get_weather(latitude, longitude):
 
