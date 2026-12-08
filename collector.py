@@ -1,7 +1,3 @@
-# Note: weather.py contains the original (buggy) code
-# Replace the contents of weather.py with your debugged code
-# before attempting this task
-
 import json
 from datetime import datetime, timezone, timedelta
 
