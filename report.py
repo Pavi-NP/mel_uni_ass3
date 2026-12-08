@@ -2,12 +2,13 @@ import json
 from datetime import datetime, timezone, timedelta
 from html import escape
 """
-The HTML page must include: 
+The HTML includes: 
     - A page heading with the report generation timestamp
     - A summary section (total records, cities tracked, date range)
     - A table listing every log entry – city, timestamp, temperature (°C), windspeed (km/h), 
         and weathercode description. 
 """
+# Weather codes and their descriptions
 WEATHER_CODES = {
     0: "Clear sky",
     1: "Mainly clear",
@@ -39,11 +40,12 @@ WEATHER_CODES = {
     99: "Thunderstorm with heavy hail",
 }
 
+# CSS styling for the HTML report
 CSS = """
 body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #222; }
 h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
 .generated { color: #666; margin-top: 0; }
-.meltime{ font-size: 0.8rem; margin-bottom: 0.25rem;color: #827c7c; }
+.sydmeltime{ font-size: 0.8rem; margin-bottom: 0.25rem;color: #827c7c; }
 .summary { background: #f2f6fa; border-left: 4px solid #3b82c4; padding: 0.75rem 1rem; margin: 1.5rem 0; }
 .summary p { margin: 0.3rem 0; }
 table { border-collapse: collapse; width: 100%; }
@@ -53,12 +55,11 @@ tr:nth-child(even) { background: #f9f9f9; }
 td.num { text-align: right; }
 """
 
+# Function to generate the HTML report. timezone is set to Sydney-Melbourne time during daylight saving (UTC+11)
 def generate_report(log_path, output_path):
-    # with open("weathercodes.json") as f:
-    # WEATHER_CODES = {int(k): v for k, v in json.load(f).items()}
-    # A page heading with the report generation timestamp
+
     generated = datetime.now(timezone(timedelta(hours=11))).isoformat() # Aus Sydney-Melbourne time during daylight saving
-    #print(WEATHER_CODES, generated)
+
     with open(log_path,"r") as file:
         log = json.load(file)
     '''
@@ -86,7 +87,7 @@ def generate_report(log_path, output_path):
             f"<td>{escape(WEATHER_CODES.get(code, f'Unknown ({code})'))}</td>"
             "     </tr>" 
         )
-    # Assign multiple string HTML as python variable
+    # HTML page to display the weather report
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -96,7 +97,8 @@ def generate_report(log_path, output_path):
 <body>
     <h1> Weather Report </h1>
     <p class="generated">Generated: {generated}</p>
-    <p class="meltime"> (Australian Eastern Daylight Time - AEDT).</p>
+    <p class="sydmeltime">(Sydney-Melbourne time during daylight saving <br>
+    (UTC+11)) </p>
     <div class="summary">
         <h2>Summary</h2>
         <p>Total records: {records}</p>

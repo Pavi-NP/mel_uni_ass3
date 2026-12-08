@@ -1,8 +1,14 @@
-import requests, json
+#Task:1: Debug the weather fetcher
+# weather.py contains the original (buggy) code corrected in this file.  
+# The code has been modified to fix the bugs and errors.
 
+import requests, json
+ 
 BASE_URL = "https://api.open-meteo.com/v1/forecast"
 
-def get_weather(latitude, longitude):
+# weathercodes (for Task 3) from:
+# https://open-meteo.com/en/docs#api_documentation
+def get_weather(latitude, longitude): # No need of BASE_URL as a parameter, it is already defined as a global variable
     """Fetch the current weather for one location from the Open-Meteo API.
 
     Sends each coordinate to the API, requesting temperatures in
@@ -29,6 +35,7 @@ def get_weather(latitude, longitude):
         "timezone": "auto"
     }
     """ 
+    4. API error: 400
     Open-Meteo is an open-source weather API that offers free access for non-commercial use. 
     No API key is required, so you can start using it immediately.
     URL Structure has to be:
@@ -38,12 +45,12 @@ def get_weather(latitude, longitude):
     response = f'{BASE_URL}?latitude={latitude}&longitude={longitude}&current_weather=True&temperature_unit=Celsius&timezone=auto}'
     https://api.open-meteo.com/v1/forecast?latitude=-33.87&longitude=151.21&timezone=auto&current_weather=true&temperature=celcius
     """
-    response = requests.get(BASE_URL, params=params, timeout=12)
+    response = requests.get(BASE_URL, params=params, timeout=12) # 7. timeout=12 to avoid waiting too long for a response 
     # 2. Syntax ERROR: if response.status_code = 200:
     if response.status_code == 200:
         data = response.json()
         print(data)
-        return data["current_weather"]#["temperature"]
+        return data["current_weather"]# 6. Return the full dictionary not just temperature ( Need as an input of task 2 - Notice after reading task 2)
     else:
         print(f"API error: {response.status_code}")
         return None
@@ -61,7 +68,7 @@ def save_to_file(city, data, filename):
     """    
     record = {
         "city": city,
-        "data": data
+        "data": data  # 5. "data": [data] to "data": data, we are getting dictionary directly, not a list. (this will simplify the data handling logic)
     }
     with open(filename, "w") as f:
         json.dump(record, f, indent=2)

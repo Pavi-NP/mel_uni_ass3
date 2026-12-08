@@ -1,12 +1,12 @@
 {
   "city": "Sydney",
   "data": {
-    "time": "2026-12-04T14:15",
+    "time": "2026-12-08T23:15",
     "interval": 900,
-    "temperature": 39.7,
-    "windspeed": 18.5,
-    "winddirection": 277,
-    "is_day": 1,
+    "temperature": 18.3,
+    "windspeed": 12.3,
+    "winddirection": 3,
+    "is_day": 0,
     "weathercode": 2
   }
 }

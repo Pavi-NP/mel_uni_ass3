@@ -262,5 +262,49 @@
       "weathercode": 0,
       "time": "2026-12-05T11:15"
     }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-08T13:05:31.185737+00:00",
+    "weather": {
+      "temperature": 17.8,
+      "windspeed": 10.5,
+      "winddirection": 357,
+      "weathercode": 3,
+      "time": "2026-12-09T00:00"
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-08T13:05:32.013755+00:00",
+    "weather": {
+      "temperature": 13.0,
+      "windspeed": 15.0,
+      "winddirection": 240,
+      "weathercode": 3,
+      "time": "2026-12-09T00:00"
+    }
+  },
+  {
+    "city": "Sydney",
+    "fetched_at": "2026-12-08T13:05:38.673631+00:00",
+    "weather": {
+      "temperature": 17.8,
+      "windspeed": 10.5,
+      "winddirection": 357,
+      "weathercode": 3,
+      "time": "2026-12-09T00:00"
+    }
+  },
+  {
+    "city": "Melbourne",
+    "fetched_at": "2026-12-08T13:05:39.467310+00:00",
+    "weather": {
+      "temperature": 13.0,
+      "windspeed": 15.0,
+      "winddirection": 240,
+      "weathercode": 3,
+      "time": "2026-12-09T00:00"
+    }
   }
 ]
