@@ -37,6 +37,3 @@ Return the full dictionary not just temperature ( Need as an input of task 2 - N
 
 7. Better to have a timeout time as the data gets from a URL. Set **timeout=12**.
 
-8. def get_weather(BASE_URL, latitude, longitude): in this line it takes 3 arguments but passing only result = get_weather(-33.87, 151.21) and <u>no need of passes BASE_URL here</u>.
-    def get_weather(latitude, longitude):
-
