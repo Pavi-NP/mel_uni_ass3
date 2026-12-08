@@ -8,6 +8,36 @@ The HTML page must include:
     - A table listing every log entry – city, timestamp, temperature (°C), windspeed (km/h), 
         and weathercode description. 
 """
+WEATHER_CODES = {
+    0: "Clear sky",
+    1: "Mainly clear",
+    2: "Partly cloudy",
+    3: "Overcast",
+    45: "Fog",
+    48: "Depositing rime fog",
+    51: "Light drizzle",
+    53: "Moderate drizzle",
+    55: "Dense drizzle",
+    56: "Light freezing drizzle",
+    57: "Dense freezing drizzle",
+    61: "Slight rain",
+    63: "Moderate rain",
+    65: "Heavy rain",
+    66: "Light freezing rain",
+    67: "Heavy freezing rain",
+    71: "Slight snowfall",
+    73: "Moderate snowfall",
+    75: "Heavy snowfall",
+    77: "Snow grains",
+    80: "Slight rain showers",
+    81: "Moderate rain showers",
+    82: "Violent rain showers",
+    85: "Slight snow showers",
+    86: "Heavy snow showers",
+    95: "Thunderstorm",
+    96: "Thunderstorm with slight hail",
+    99: "Thunderstorm with heavy hail",
+}
 
 CSS = """
 body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #222; }
@@ -21,11 +51,11 @@ th, td { border: 1px solid #ccc; padding: 0.5rem 0.75rem; text-align: left; }
 th { background: #3b82c4; color: #fff; }
 tr:nth-child(even) { background: #f9f9f9; }
 td.num { text-align: right; }
-# """
+"""
 
 def generate_report(log_path, output_path):
-    with open("weathercodes.json") as f:
-        WEATHER_CODES = {int(k): v for k, v in json.load(f).items()}
+    # with open("weathercodes.json") as f:
+    # WEATHER_CODES = {int(k): v for k, v in json.load(f).items()}
     # A page heading with the report generation timestamp
     generated = datetime.now(timezone(timedelta(hours=11))).isoformat() # Aus Sydney-Melbourne time during daylight saving
     #print(WEATHER_CODES, generated)
@@ -53,8 +83,8 @@ def generate_report(log_path, output_path):
             f"<td>{en['fetched_at']}</td>"
             f"<td>{wtr.get('temperature')}</td>"
             f"<td>{wtr.get('windspeed')}</td>"
-            f"<td>{wtr.get('description')}</td>"
-            "     <tr>" 
+            f"<td>{escape(WEATHER_CODES.get(code, f'Unknown ({code})'))}</td>"
+            "     </tr>" 
         )
     # Assign multiple string HTML as python variable
     html = f"""<!DOCTYPE html>
@@ -79,10 +109,10 @@ def generate_report(log_path, output_path):
         </thead>
         <tbody>
 {chr(10).join(rows)}
-        <tbody>
+        </tbody>
     </table>
 </body>
-</<html>
+</html>
 """
 
     with open(output_path, "w", encoding="utf-8") as f:
@@ -92,4 +122,6 @@ def generate_report(log_path, output_path):
 if __name__ == "__main__":
     generate_report("weather_log.json", "weather_report.html")
     print("Report written: weather_report.html")
+
+
 
